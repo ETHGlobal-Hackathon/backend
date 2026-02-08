@@ -44,9 +44,9 @@ class RemittanceRequest(BaseModel):
 class ParsedIntent(BaseModel):
     """Structured intent parsed from natural language"""
     recipient: str
-    recipient_type: str  # "ens" or "address"
+    recipient_type: str  
     amount: float
-    frequency: str  # "once", "daily", "weekly", "monthly"
+    frequency: str  
     source_chain: str
     destination_chain: str
     bridge_required: bool
