@@ -46,7 +46,7 @@ async def test_parse_intent_weekly_payment(mock_settings):
     
     with patch.object(agent.llm, 'ainvoke', return_value=mock_response):
         with patch.object(agent.ens_tool, 'resolve_ens', 
-                         return_value="0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb"):
+                         return_value="0x6cecfd38f2e831c4634721127888bbfaf526c5be"):
             
             result = await agent.parse_intent(
                 "Send $50 to chidi.eth every Friday from Ethereum to Base",
@@ -97,7 +97,7 @@ async def test_create_execution_plan_cross_chain(mock_settings):
     
     intent = {
         "recipient": "chidi.eth",
-        "recipient_address": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb",
+        "recipient_address": "0x6cecfd38f2e831c4634721127888bbfaf526c5be",
         "amount": 50.0,
         "frequency": "weekly",
         "source_chain": "ethereum",

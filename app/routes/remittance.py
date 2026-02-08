@@ -113,15 +113,15 @@ async def create_remittance(
         }
         
         # Run workflow
-        result = await workflow.ainvoke(initial_state)
+        result_ = await workflow.ainvoke(initial_state)
         
         # Check for errors
-        if result.get("errors"):
+        if result_.get("errors"):
             return RemittanceResponse(
                 success=False,
                 message="Failed to process remittance request",
                 execution_status="failed",
-                error="; ".join(result["errors"])
+                error="; ".join(result_["errors"])
             )
         
         # Build response

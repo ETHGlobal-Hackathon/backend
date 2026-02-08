@@ -13,7 +13,7 @@ from app.routes import remittance, health, onboarding, user
 from app.dependencies import get_settings
 from config import settings
 
-# Configure logging
+
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
