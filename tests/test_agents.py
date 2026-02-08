@@ -76,12 +76,3 @@ def test_get_user_stats():
     assert "total_agents" in data
     assert "active_agents" in data
     assert "total_payments_made" in data
-
-
-@pytest.mark.asyncio
-async def test_agent_lifecycle():
-    """Test full agent lifecycle (requires actual blockchain connection)"""
-    
-    # This would require actual deployed contracts
-    # Skipping for unit tests
-    pass
