@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "")
     OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
     CIRCLE_API_KEY: str = os.getenv("CIRCLE_API_KEY", "")
-    GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
+    GOOGLE_API_KEY: str = os.getenv("GOOGLE_API_KEY", "")
     ALCHEMY_API_KEY: str = os.getenv("ALCHEMY_API_KEY", "")
     
     # LI.FI Integration
@@ -85,9 +85,10 @@ class Settings(BaseSettings):
     
     # Database (optional for future expansion)
     DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./remittance.db")
+    EXECUTOR_PRIVATE_KEY: str = os.getenv("EXECUTOR_PRIVATE_KEY", "")
     
     # LLM Configuration
-    DEFAULT_LLM_MODEL: str = "llama-3.1-70b-versatile"  # Groq
+    DEFAULT_LLM_MODEL: str = "gemini-2.5-flash-lite"  # Groq
     TEMPERATURE: float = 0.1
     MAX_TOKENS: int = 2000
     
@@ -110,7 +111,7 @@ def get_chain_config(chain_name: str) -> Dict:
     
     rpc_urls = {
         "ethereum": settings.ETHEREUM_RPC,
-        "base": settings.BASE_RPC + settings.ALCHEMY_API_KEY,
+        "base": settings.BASE_RPC,
         "polygon": settings.POLYGON_RPC + settings.ALCHEMY_API_KEY,
         "arbitrum": settings.ARBITRUM_RPC + settings.ALCHEMY_API_KEY,
         "optimism": settings.OPTIMISM_RPC + settings.ALCHEMY_API_KEY,

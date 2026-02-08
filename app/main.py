@@ -9,7 +9,7 @@ from contextlib import asynccontextmanager
 import uvicorn
 import logging
 
-from app.routes import remittance, health
+from app.routes import remittance, health, onboarding, user
 from app.dependencies import get_settings
 from config import settings
 
@@ -51,6 +51,8 @@ app.add_middleware(
 # Include routers
 app.include_router(health.router, prefix="/api/v1", tags=["health"])
 app.include_router(remittance.router, prefix="/api/v1", tags=["remittance"])
+app.include_router(onboarding.router, prefix="/api/v1", tags=["onboarding"])
+app.include_router(user.router, prefix="/api/v1", tags=["user"])
 
 
 @app.get("/")
